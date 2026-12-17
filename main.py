@@ -1,5 +1,6 @@
 import pygame
 import math
+import random
 
 # executive decision: one pixel is 10x10
 
@@ -35,6 +36,7 @@ while running:
                 player_pixels.pop(0)
             else:
                 apple_pixels.remove(player_pixels[-1])
+                apple_pixels.append((random.randint(1, SCREEN_WIDTH // PIXEL_SIZE), random.randint(1, SCREEN_HEIGHT // PIXEL_SIZE)))
             player_pixels.append(player_pixels[-1] + player_dir)
             if player_pixels[-1][0] > SCREEN_WIDTH // PIXEL_SIZE or player_pixels[-1][0] < 0 \
                 or player_pixels[-1][1] > SCREEN_HEIGHT // PIXEL_SIZE or player_pixels[-1][1] < 0:
