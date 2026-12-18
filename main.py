@@ -86,13 +86,13 @@ while running:
             running = False
 
     if game_state == "game":
-        if keys[pygame.K_w] and player_dir != pygame.math.Vector2(0, 1):
+        if (keys[pygame.K_w] or keys[pygame.K_UP]) and player_dir != pygame.math.Vector2(0, 1):
             player_dir = pygame.math.Vector2(0, -1) 
-        elif keys[pygame.K_a] and player_dir != pygame.math.Vector2(1, 0):
+        elif (keys[pygame.K_a] or keys[pygame.K_LEFT]) and player_dir != pygame.math.Vector2(1, 0):
             player_dir = pygame.math.Vector2(-1, 0)
-        elif keys[pygame.K_s] and player_dir != pygame.math.Vector2(0, -1):
+        elif (keys[pygame.K_s] or keys[pygame.K_DOWN]) and player_dir != pygame.math.Vector2(0, -1):
             player_dir = pygame.math.Vector2(0, 1) 
-        elif keys[pygame.K_d] and player_dir != pygame.math.Vector2(-1, 0):
+        elif (keys[pygame.K_d] or keys[pygame.K_RIGHT]) and player_dir != pygame.math.Vector2(-1, 0):
             player_dir = pygame.math.Vector2(1, 0) 
 
         for pixel in player_pixels:
